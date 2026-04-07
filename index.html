@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dawn Raids — Bill Birch Diary Resource</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600..800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0c0c0d;
+      --card:#121214;
+      --ink:#f2f2f3;
+      --muted:#b5b5b8;
+      --line:#2a2a2f;
+      --accent:#e6b800;
+      --accent-2:#7aa6ff;
+      --accent-bad:#d9534f;
+      --accent-good:#26a269;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.58}
+    .container{max-width:1040px;margin:0 auto;padding:1rem}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .banner{padding:1.2rem 1.2rem 1rem;margin:1rem auto 0;max-width:1040px;text-align:center}
+    .title{font-family:Cinzel,serif;font-weight:800;letter-spacing:.4px;margin:.2rem 0 .4rem}
+    .subtitle{color:var(--muted);margin:.3rem 0 0}
+    .controls{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:.8rem;flex-wrap:wrap}
+    .btn{background:#1c1c20;border:1px solid var(--line);color:var(--ink);padding:.55rem .8rem;border-radius:12px;cursor:pointer;font-weight:600}
+    .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+    .tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-left:0!important}
+    details{border-top:1px solid var(--line)}
+    summary{cursor:pointer;padding:1rem;font-weight:800;letter-spacing:.3px}
+    details[open]>summary{color:var(--accent)}
+    .content{padding:0 1rem 1rem}
+    .story p{margin:.7rem 0}
+    .pull-quote{margin:.8rem 0 0;border-left:4px solid var(--accent);padding:.6rem 0 .6rem .8rem;color:var(--muted);font-style:italic}
+    .stop{margin:.7rem 0 .2rem;padding:.9rem;border:1px solid var(--accent-2);border-left:4px solid var(--accent);border-radius:12px;background:#15161a;color:#e8e9ed;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:1rem}
+    .q-list{counter-reset:q;list-style:none;padding-left:0}
+    .q-list li{margin:.7rem 0;padding-left:0}
+    .q-list li::before{counter-increment:q;content:counter(q) ".";margin-right:.5rem;color:var(--accent);font-weight:800}
+    .frame{border:2px solid var(--accent-2);border-radius:16px;background:#111111;padding:1rem}
+    .frame textarea{width:100%;background:#1a1a1a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem;margin:.3rem 0}
+    .preview{border:1px dashed var(--accent);border-radius:12px;padding:1rem;margin-top:1rem;min-height:3rem;color:var(--ink)}
+    .symbol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+    .symbol-card{border:1px solid var(--line);border-radius:16px;padding:1rem;background:#15161a;display:flex;flex-direction:column;gap:.6rem;color:var(--ink)}
+    .symbol-icon{font-size:2rem}
+    .choices{display:flex;flex-direction:column;gap:.4rem}
+    .choice-btn{background:#202028;border:1px solid #3a3a44;border-radius:10px;padding:.6rem .7rem;text-align:left;cursor:pointer;color:#f0f1f6;font-weight:600}
+    .choice-btn:hover{border-color:var(--accent);background:#262636}
+    .choice-btn.correct{border-color:var(--accent-good);outline:2px solid var(--accent-good)}
+    .choice-btn.wrong{border-color:var(--accent-bad);outline:2px solid var(--accent-bad)}
+    .status{font-size:.9rem;color:var(--muted)}
+    .tag{display:inline-block;padding:.18rem .45rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:.9rem;margin-bottom:.45rem}
+    .bio-grid{display:grid;grid-template-columns:280px 1fr;gap:1rem}
+    .bio-box{background:#15161a;border:1px solid var(--line);border-radius:16px;padding:1rem}
+    .fact-list{margin:.2rem 0 0;padding-left:1.1rem}
+    .fact-list li{margin:.45rem 0}
+    .footer-note{color:var(--muted);font-size:.9rem;text-align:center;padding:1rem 0 2rem}
+
+    .timeline-drag-wrap{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 280px;
+      gap:1rem;
+      align-items:start;
+    }
+    .timeline{
+      display:grid;
+      grid-template-columns:145px 1fr 220px;
+      gap:.9rem;
+      align-items:start;
+    }
+    .timeline .year{
+      color:var(--accent);
+      font-weight:800;
+      font-size:1.08rem;
+      padding-top:.15rem;
+    }
+    .timeline .event{
+      padding-bottom:1rem;
+      border-bottom:1px solid var(--line);
+      min-height:110px;
+    }
+    .drop-label{margin-bottom:.35rem}
+    .dropzone{
+      border-bottom:1px solid var(--line);
+      min-height:110px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      gap:.35rem;
+      padding-bottom:1rem;
+    }
+    .dropzone-box{
+      min-height:74px;
+      border:2px dashed #444;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:.5rem;
+      background:#101114;
+      transition:.2s;
+    }
+    .dropzone.over .dropzone-box{
+      border-color:var(--accent);
+      background:#17181d;
+    }
+    .dropzone.correct .dropzone-box{
+      border-color:var(--accent-good);
+      background:rgba(38,162,105,0.2);
+    }
+    .drop-hint{
+      color:var(--muted);
+      font-size:.9rem;
+      text-align:center;
+    }
+    .drag-bank{
+      margin-top:.1rem;
+      background:#111111;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:1rem;
+      position:sticky;
+      top:1rem;
+    }
+    .drag-bank h4{
+      margin:.1rem 0 .8rem;
+      color:var(--accent);
+      font-size:1rem;
+    }
+    .card-bank{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .drag-item{
+      background:#1c1c20;
+      padding:10px;
+      border-radius:10px;
+      cursor:grab;
+      border:1px solid #333;
+      font-weight:700;
+    }
+    .drag-item.used{
+      cursor:default;
+    }
+    .timeline-feedback{
+      grid-column:2 / 4;
+      margin-top:.4rem;
+      color:var(--muted);
+    }
+
+    @media (max-width:900px){
+      .timeline-drag-wrap{grid-template-columns:1fr}
+      .drag-bank{position:static}
+      .timeline{grid-template-columns:120px 1fr}
+      .dropzone{grid-column:2}
+      .timeline-feedback{grid-column:1 / -1}
+    }
+    @media (max-width:760px){
+      .bio-grid{grid-template-columns:1fr}
+    }
+    @media print{
+      .controls{display:none}
+      summary{cursor:default}
+      .choice-btn{cursor:default}
+      .drag-bank{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="banner card">
+    <h1 class="title">Dawn Raids — Bill Birch’s Diary</h1>
+    <p class="subtitle">Focus: <strong>Perspective</strong> and <strong>Text Structure, Style, and Features</strong></p>
+    <div class="controls">
+      <div class="tabs" style="margin-left:auto;display:flex;gap:.4rem">
+        <button class="btn tab-btn" data-tab="story">Story & Activities</button>
+        <button class="btn tab-btn" data-tab="bio">Bill Birch Bio</button>
+      </div>
+      <button class="btn" id="openAll">Open all</button>
+      <button class="btn" id="closeAll">Close all</button>
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="storySection" class="card" style="padding:1rem 1rem 0">
+      <details open>
+        <summary>Part 1 — The Office</summary>
+        <div class="content story">
+          <p id="part1"><em>Monday</em></p>
+          <p>I worked late today. There were papers all over my desk. Reports, numbers, and lists of people who had stayed in New Zealand longer than they should have.</p>
+          <p>People in the office use the word “overstayers” all the time. It is a short word, but it carries a lot inside it.</p>
+          <p>One man said to me, “We need to do something.”</p>
+          <p>I think he is right.</p>
+          <p>A country needs rules. If people do not follow them, what happens next?</p>
+          <p>I do not know exactly what the answer is yet, but I know I will have to help make a decision.</p>
+          <div class="pull-quote">“We need to do something.”</div>
+          <div class="stop"><strong>Stop point:</strong> How does this opening show that the diary begins with a problem?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part 2 — The Pressure Grows</summary>
+        <div class="content story">
+          <p id="part2"><em>Wednesday</em></p>
+          <p>The pressure is growing. I can hear it on the radio, in meetings, and in the sharp way people now speak about immigration.</p>
+          <p>The same words keep returning: “jobs”, “housing”, “law”, “control”. They are said so often that they begin to sound like facts, even before anyone proves them.</p>
+          <p>Today, one advisor said, “If we do nothing, we send a message that the law means nothing.”</p>
+          <p>I asked him what he meant by “nothing”, but he did not really answer. Instead, he gave me a list of worries; public anger, political weakness, loss of confidence.</p>
+          <p>It is being put to us very clearly: act, or appear weak.</p>
+          <div class="pull-quote">“If we do nothing, we send a message that the law means nothing.”</div>
+          <div class="stop"><strong>Stop point:</strong> Which words in this part show fear or pressure?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part 3 — At the House</summary>
+        <div class="content story">
+          <p id="part3"><em>Saturday</em></p>
+          <p>They came to my house today.</p>
+          <p>I heard the voices first. When I looked outside, there were families at the gate. Not just protesters. Families.</p>
+          <p>One person called out, “Come and see us, not the files, not the numbers, us!”</p>
+          <p>That sentence has stayed with me. Inside the house, everything felt calm and controlled. Outside, there were people who wanted to be seen as human beings, not as a problem in a report.</p>
+          <p>I did not go outside. I told myself the doorstep was not the place for a political argument. Even so, I could not ignore what the protest meant: policy had become personal.</p>
+          <div class="pull-quote">“Come and see us, not the files, not the numbers, us!”</div>
+          <div class="stop"><strong>Stop point:</strong> Why is this a turning point in the diary?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part 4 — The Decision</summary>
+        <div class="content story">
+          <p id="part4"><em>Monday</em></p>
+          <p>The decision, when it came, did not feel dramatic. It felt procedural, almost inevitable, as though the language of government had narrowed every path until only one remained open.</p>
+          <p>I said, as calmly as I could, “This is not about who they are; it is about whether the law is enforced consistently.” In the room, that distinction seemed to matter. It transformed a moral question into an administrative one.</p>
+          <p>There was agreement around the table, but it was a quiet agreement; not enthusiasm, not cruelty, just the steady confidence of men who believed that systems must be protected if authority is to mean anything at all.</p>
+          <p>And yet I could not quite forget the people outside the gate. Governments prefer distance because distance makes action easier. Up close, everything becomes more difficult; categories blur, certainty weakens, and the language of enforcement begins to feel less clean than it did on paper.</p>
+          <div class="pull-quote">“This is not about who they are; it is about whether the law is enforced consistently.”</div>
+          <div class="stop"><strong>Stop point:</strong> How does Bill Birch justify the decision here?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Part 5 — Aftermath</summary>
+        <div class="content story">
+          <p id="part5"><em>Thursday</em></p>
+          <p>The reports have begun to arrive. They are tidy, official, and carefully worded. They speak of operations, outcomes, and compliance. On paper, everything appears rational.</p>
+          <p>But paper has its own limits. Beyond the reports there are other things: frightened faces, angry voices, stories that travel through families and remain long after files are closed. Official language seeks order, but memory does not always obey it.</p>
+          <p>I found myself saying, “History will decide.” It sounded sensible enough in the moment, but the phrase now seems too convenient. History does not simply decide; it judges, reinterprets, and returns to the parts people hoped had already been settled.</p>
+          <p>The system has done what it was designed to do. That is precisely what troubles me. A system may function exactly as intended and still leave behind a feeling that something essential has not been resolved.</p>
+          <div class="pull-quote">“History will decide.”</div>
+          <div class="stop"><strong>Stop point:</strong> Why does the ending feel uncertain rather than fully resolved?</div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Timeline Symbol Match — Drag Each Part to the Right Time</summary>
+        <div class="content">
+          <p class="subtitle" style="margin-bottom:1rem">The diary entries fit the period from <strong>1975 to the late 1970s</strong>. Drag each diary part into the timeline event that matches it best.</p>
+
+          <div class="timeline-drag-wrap">
+            <div class="timeline">
+              <div class="year">1975</div>
+              <div class="event">
+                <div class="drop-label"><strong>National government elected</strong></div>
+                <div>Robert Muldoon becomes Prime Minister. The government promises a firmer approach to immigration enforcement.</div>
+              </div>
+              <div class="dropzone" data-answer="part1">
+                <div class="dropzone-box"><div class="drop-hint">Drop a part here</div></div>
+              </div>
+
+              <div class="year">Early 1976</div>
+              <div class="event">
+                <div class="drop-label"><strong>Pressure increases</strong></div>
+                <div>Debates about overstayers, unemployment, and law enforcement become sharper. Pacific communities are increasingly singled out.</div>
+              </div>
+              <div class="dropzone" data-answer="part2">
+                <div class="dropzone-box"><div class="drop-hint">Drop a part here</div></div>
+              </div>
+
+              <div class="year">1976</div>
+              <div class="event">
+                <div class="drop-label"><strong>Dawn Raids intensify</strong></div>
+                <div>Police begin early morning raids on homes. People are also stopped in the street and asked for passports.</div>
+              </div>
+              <div class="dropzone" data-answer="part4">
+                <div class="dropzone-box"><div class="drop-hint">Drop a part here</div></div>
+              </div>
+
+              <div class="year">1976 to 1977</div>
+              <div class="event">
+                <div class="drop-label"><strong>Protests and resistance grow</strong></div>
+                <div>Groups such as the Polynesian Panthers challenge the raids. Some activists carry out “reverse dawn raids” at politicians’ homes.</div>
+              </div>
+              <div class="dropzone" data-answer="part3">
+                <div class="dropzone-box"><div class="drop-hint">Drop a part here</div></div>
+              </div>
+
+              <div class="year">Late 1970s</div>
+              <div class="event">
+                <div class="drop-label"><strong>Criticism builds</strong></div>
+                <div>More people begin to question the fairness of the raids and the way Pacific communities were targeted.</div>
+              </div>
+              <div class="dropzone" data-answer="part5">
+                <div class="dropzone-box"><div class="drop-hint">Drop a part here</div></div>
+              </div>
+
+              <p class="timeline-feedback" id="timelineStatus">Drag each diary card into the timeline. Correct matches turn green.</p>
+            </div>
+
+            <div class="drag-bank" id="timelineCards">
+              <h4>Diary Parts</h4>
+              <div class="card-bank">
+                <div class="drag-item" draggable="true" data-id="part1"><span class="tag">Part 1</span> The Office</div>
+                <div class="drag-item" draggable="true" data-id="part2"><span class="tag">Part 2</span> The Pressure Grows</div>
+                <div class="drag-item" draggable="true" data-id="part3"><span class="tag">Part 3</span> At the House</div>
+                <div class="drag-item" draggable="true" data-id="part4"><span class="tag">Part 4</span> The Decision</div>
+                <div class="drag-item" draggable="true" data-id="part5"><span class="tag">Part 5</span> Aftermath</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Comprehension Questions</summary>
+        <div class="content">
+          <ol class="q-list">
+            <li>What word is used in the office to describe people who stayed in New Zealand longer than they should have?</li>
+            <li>What kinds of pressure are mentioned in Part 2?</li>
+            <li>Why is Part 3 a turning point in the diary?</li>
+            <li>What reason does Bill Birch give for supporting enforcement?</li>
+            <li>Why does the ending sound uncertain?</li>
+            <li>Put these in order: protesters come to the house, pressure grows, reports arrive, papers are read in the office, the decision is made.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>Deeper Questions — Bill Birch’s Motivations</summary>
+        <div class="content">
+          <ol class="q-list">
+            <li>How does the diary show that Bill Birch sees himself as protecting a system, not attacking a group?</li>
+            <li>Which words or phrases suggest that political pressure shaped his thinking?</li>
+            <li>How does the protest at his house challenge the way he thinks about files, numbers, and policy?</li>
+            <li>Do you think Bill Birch believed he was being fair? Explain using evidence from the diary.</li>
+            <li>How does the diary suggest that a person can justify a decision, yet still feel uneasy about it later?</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>Symbol Match — What Does Each Symbol Represent?</summary>
+        <div class="content">
+          <div id="symbolMatch" class="symbol-grid"></div>
+          <p class="status" id="symbolStatus">Match each symbol to the most fitting idea. Correct answers turn green.</p>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Paragraph Builder — Bill Birch’s Perspective</summary>
+        <div class="content frame">
+          <label>Step 1: Add a quote from the diary</label>
+          <textarea id="quote" rows="2" placeholder="e.g. This is not about who they are; it is about whether the law is enforced consistently."></textarea>
+
+          <label>Step 2: Explain what the quote shows about Bill Birch’s thinking</label>
+          <textarea id="explanation" rows="2" placeholder="e.g. This shows that he frames the issue as one of law and order rather than compassion."></textarea>
+
+          <label>Step 3: Add your conclusion</label>
+          <textarea id="conclusion" rows="2" placeholder="e.g. This suggests that Bill Birch believed he was protecting the system, even though the outcome harmed people."></textarea>
+
+          <button class="btn" onclick="buildParagraph()">Build My Paragraph</button>
+
+          <div id="output" class="preview" style="display:none;"></div>
+          <p id="copyPrompt" style="display:none;color:var(--accent);margin-top:.5rem;">✅ Copy this paragraph into your book.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="bioSection" class="card" style="padding:1rem; display:none; margin-top:1rem">
+      <h2 class="title" style="font-size:1.6rem;margin-top:.4rem">Bill Birch — Bio</h2>
+      <p class="subtitle">A National Party politician who entered Parliament in 1972 and later became one of the best known ministers of his era.</p>
+
+      <div class="bio-grid" style="margin-top:1rem">
+        <div class="bio-box">
+          <h3 style="margin-top:0">Quick Facts</h3>
+          <ul class="fact-list">
+            <li>Full name: Sir William Francis Birch</li>
+            <li>Born: 9 April 1934</li>
+            <li>Political party: National</li>
+            <li>MP from 1972 to 1999</li>
+            <li>Known later as “the Minister of Everything”</li>
+          </ul>
+        </div>
+        <div class="bio-box">
+          <h3 style="margin-top:0">Who was Bill Birch?</h3>
+          <p>Bill Birch was a National Party Member of Parliament who first entered Parliament in 1972. During the Muldoon years, he became a significant government figure and later held major portfolios such as National Development, Energy, and Science and Technology. In later decades he also served as Minister of Finance.</p>
+          <p>During the Dawn Raids era, Birch was not the Minister of Immigration, but he was part of the wider National government that backed tougher enforcement. Activists linked him to those policies strongly enough that the Polynesian Panthers staged a “reverse dawn raid” at his home.</p>
+        </div>
+      </div>
+
+      <details open>
+        <summary>Why include him in this resource?</summary>
+        <div class="content">
+          <ul class="fact-list">
+            <li>He helps students explore the government point of view, not just the community point of view.</li>
+            <li>His perspective shows how politicians can describe harsh policies as necessary, orderly, or fair.</li>
+            <li>His story also helps students ask a bigger question: can someone believe they are protecting a system, while still contributing to injustice?</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Simple summary for students</summary>
+        <div class="content frame">
+          <p>Bill Birch was a National Party politician. He was part of the government during the time of the Dawn Raids. He is useful to study because he helps us think about how leaders justify their decisions, and how political power can shape the lives of ordinary people.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    Dawn Raids — Bill Birch’s Diary<br>
+    Built in the style of the uploaded classroom resource model.
+  </footer>
+
+  <script>
+    document.getElementById('openAll').addEventListener('click',()=>{
+      document.querySelectorAll('details').forEach(d=>d.open=true);
+    });
+    document.getElementById('closeAll').addEventListener('click',()=>{
+      document.querySelectorAll('details').forEach(d=>d.open=false);
+    });
+
+    function buildParagraph(){
+      const quote=document.getElementById('quote').value.trim();
+      const explanation=document.getElementById('explanation').value.trim();
+      const conclusion=document.getElementById('conclusion').value.trim();
+      const output=document.getElementById('output');
+      const prompt=document.getElementById('copyPrompt');
+      if(quote && explanation && conclusion){
+        output.innerHTML = `In the diary, Bill Birch says, <em>“${quote.replace(/</g,'&lt;').replace(/>/g,'&gt;')}”</em> ${explanation} This suggests that ${conclusion}`;
+        output.style.display='block';
+        prompt.style.display='block';
+      } else {
+        output.style.display='none';
+        prompt.style.display='none';
+        alert('Please add a quote, an explanation, and a conclusion before building your paragraph.');
+      }
+    }
+
+    const symbolData = [
+      {
+        icon:'📄', title:'File',
+        idea:'Government paperwork and official thinking',
+        correct:'Policy, lists, reports, and distance from people.',
+        choices:[
+          'Policy, lists, reports, and distance from people.',
+          'Families protesting outside a home.',
+          'Long-term memory and reflection.'
+        ]
+      },
+      {
+        icon:'📻', title:'Radio',
+        idea:'Public pressure and repeated messages',
+        correct:'Fear about jobs, housing, and law.',
+        choices:[
+          'Fear about jobs, housing, and law.',
+          'A private family conversation.',
+          'An apology from the government.'
+        ]
+      },
+      {
+        icon:'🏠', title:'House',
+        idea:'When politics becomes personal',
+        correct:'The reverse dawn raid at Birch’s home.',
+        choices:[
+          'The reverse dawn raid at Birch’s home.',
+          'A cabinet meeting in Parliament.',
+          'A school assembly about history.'
+        ]
+      },
+      {
+        icon:'⚖️', title:'Scales',
+        idea:'Law, fairness, and justification',
+        correct:'Birch presents enforcement as protecting the system.',
+        choices:[
+          'Birch presents enforcement as protecting the system.',
+          'The protests had no political meaning.',
+          'The diary proves everyone agreed.'
+        ]
+      },
+      {
+        icon:'🕯️', title:'Candle',
+        idea:'Memory, reflection, and unresolved feelings',
+        correct:'The ending shows uncertainty rather than neat closure.',
+        choices:[
+          'The ending shows uncertainty rather than neat closure.',
+          'The raids solved everything fairly.',
+          'The diary ends with celebration.'
+        ]
+      }
+    ];
+
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+    function renderSymbolMatch(){
+      const grid=document.getElementById('symbolMatch');
+      grid.innerHTML='';
+      symbolData.forEach(sym=>{
+        const card=document.createElement('div');
+        card.className='symbol-card';
+        const icon=document.createElement('div');
+        icon.className='symbol-icon';
+        icon.textContent=sym.icon;
+        const title=document.createElement('div');
+        title.innerHTML=`<strong>${sym.title}</strong> <span style="color:var(--muted);font-weight:400">— ${sym.idea}</span>`;
+        const choices=document.createElement('div');
+        choices.className='choices';
+        const opts=shuffle([...sym.choices]);
+        opts.forEach(opt=>{
+          const btn=document.createElement('button');
+          btn.className='choice-btn';
+          btn.textContent=opt;
+          btn.addEventListener('click',()=>{
+            if(btn.textContent===sym.correct){
+              btn.classList.remove('wrong'); btn.classList.add('correct');
+              choices.querySelectorAll('button').forEach(b=>{ b.disabled=true; if(b!==btn){ b.style.opacity=.6; } });
+              updateSymbolStatus();
+            } else {
+              btn.classList.add('wrong');
+              setTimeout(()=>btn.classList.remove('wrong'), 800);
+            }
+          });
+          choices.appendChild(btn);
+        });
+        card.appendChild(icon);
+        card.appendChild(title);
+        card.appendChild(choices);
+        grid.appendChild(card);
+      });
+      updateSymbolStatus();
+    }
+
+    function updateSymbolStatus(){
+      const total = symbolData.length;
+      const solved = document.querySelectorAll('.choice-btn.correct').length;
+      const status=document.getElementById('symbolStatus');
+      if(solved===0){
+        status.textContent='Match each symbol to the most fitting idea. Correct answers turn green.';
+      } else if(solved<total){
+        status.textContent=`Nice! ${solved}/${total} matched. Keep going…`;
+      } else {
+        status.textContent='All matched — ka pai! Which symbol best captures Bill Birch’s motivations, and why?';
+      }
+    }
+    renderSymbolMatch();
+
+    function initTimelineDrag(){
+      let dragged = null;
+      const items = document.querySelectorAll('.drag-item');
+      const zones = document.querySelectorAll('.dropzone');
+      const status = document.getElementById('timelineStatus');
+
+      items.forEach(item=>{
+        item.addEventListener('dragstart', ()=>{ dragged = item; setTimeout(()=>item.style.opacity='.35', 0); });
+        item.addEventListener('dragend', ()=>{ item.style.opacity='1'; dragged = null; });
+      });
+
+      zones.forEach(zone=>{
+        const box = zone.querySelector('.dropzone-box');
+        zone.addEventListener('dragover', e=>{ e.preventDefault(); if(!box.querySelector('.drag-item')) zone.classList.add('over'); });
+        zone.addEventListener('dragleave', ()=> zone.classList.remove('over'));
+        zone.addEventListener('drop', e=>{
+          e.preventDefault();
+          zone.classList.remove('over');
+          if(!dragged || box.querySelector('.drag-item')) return;
+          box.innerHTML = '';
+          box.appendChild(dragged);
+          if(dragged.dataset.id === zone.dataset.answer){
+            zone.classList.add('correct');
+            dragged.classList.add('used');
+            dragged.setAttribute('draggable','false');
+          } else {
+            setTimeout(()=>{
+              document.querySelector('#timelineCards .card-bank').appendChild(dragged);
+              box.innerHTML = '<div class="drop-hint">Drop a part here</div>';
+            }, 500);
+          }
+          updateTimelineStatus();
+        });
+      });
+
+      function updateTimelineStatus(){
+        const solved = document.querySelectorAll('.dropzone.correct').length;
+        if(solved === 0) status.textContent = 'Drag each diary card into the timeline. Correct matches turn green.';
+        else if(solved < 5) status.textContent = `Nice work. ${solved}/5 matches are correct.`;
+        else status.textContent = 'All matched. Now ask: why does the diary end in the late 1970s rather than beginning with Pacific migration in the 1940s and 1950s?';
+      }
+      updateTimelineStatus();
+    }
+    initTimelineDrag();
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    function showTab(name){
+      const story = document.getElementById('storySection');
+      const bio = document.getElementById('bioSection');
+      if(name==='bio'){ story.style.display='none'; bio.style.display='block'; }
+      else { story.style.display='block'; bio.style.display='none'; }
+      tabBtns.forEach(b=>{
+        if(b.dataset.tab===name){ b.style.borderColor='var(--accent)'; }
+        else { b.style.borderColor='var(--line)'; }
+      });
+    }
+    tabBtns.forEach(btn=>btn.addEventListener('click',()=>showTab(btn.dataset.tab)));
+    showTab('story');
+  </script>
+</body>
+</html>
